@@ -1,0 +1,106 @@
+{
+  "airline": [
+    {
+      "code": "TK",
+      "name": "Turkish Airlines"
+    },
+    {
+      "code": "EK",
+      "name": "Emirates"
+    },
+    {
+      "code": "SU",
+      "name": "Аэрофлот"
+    }
+  ],
+  "booking_status": [
+    {
+      "code": "Created",
+      "name": "Создано"
+    },
+    {
+      "code": "Confirmed",
+      "name": "Подтверждено"
+    },
+    {
+      "code": "Completed",
+      "name": "Завершено"
+    },
+    {
+      "code": "Cancelled",
+      "name": "Отменено"
+    }
+  ],
+  "country": [
+    {
+      "code": "TR",
+      "name": "Турция"
+    },
+    {
+      "code": "EG",
+      "name": "Египет"
+    },
+    {
+      "code": "IT",
+      "name": "Италия"
+    },
+    {
+      "code": "AE",
+      "name": "ОАЭ"
+    },
+    {
+      "code": "TH",
+      "name": "Таиланд"
+    },
+    {
+      "code": "ES",
+      "name": "Испания"
+    },
+    {
+      "code": "GR",
+      "name": "Греция"
+    },
+    {
+      "code": "FR",
+      "name": "Франция"
+    }
+  ],
+  "flight_class": [
+    {
+      "code": "Economy",
+      "name": "Эконом"
+    },
+    {
+      "code": "Business",
+      "name": "Бизнес"
+    },
+    {
+      "code": "First",
+      "name": "Первый"
+    }
+  ],
+  "visa_status": [
+    {
+      "code": "Active",
+      "name": "Действует"
+    },
+    {
+      "code": "Expired",
+      "name": "Истекла"
+    },
+    {
+      "code": "Revoked",
+      "name": "Отозвана"
+    }
+  ],
+  "visa_type": [
+    {
+      "code": "Tourist",
+      "name": "Туристическая"
+    },
+    {
+      "code": "Business",
+      "name": "Деловая"
+    }
+  ]
+}

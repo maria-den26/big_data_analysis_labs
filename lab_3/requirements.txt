@@ -1,0 +1,5 @@
+# Версии клиентов закреплены для совместимости с Airflow 2.11.0.
+apache-airflow-providers-postgres==6.2.0
+psycopg[binary]==3.2.6
+psycopg2-binary==2.9.10
+Faker==37.3.0

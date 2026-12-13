@@ -1,0 +1,64 @@
+{
+  "faker_version": "37.3.0",
+  "files": {
+    "2026-01-01.json": "daba665a4b0dd55fe9003e968637afad60eb8cd59b55129d995bd0eb37e472a1",
+    "2026-01-15.json": "7e2202b3a9feb78b8d1edd663c940e07057f49e516509c3dff82438a38115bae",
+    "2026-02-15.json": "6149f9370f8ca2c738e9ff12909bd4f757d718360f954fc75d9f9a68e3abec4c",
+    "expected.json": "86af15748ff7a8280fe2c58e013a6dd8dacdad2c543ad7a3cdf950d86c5e60d5",
+    "knots.json": "1f3e436d79281608e451bc0318e60d9fd3b0102699f0a4fafaf641fdbf9d73cd"
+  },
+  "load_dates": [
+    "2026-01-01",
+    "2026-01-15",
+    "2026-02-15"
+  ],
+  "locale": "ru_RU",
+  "row_counts": {
+    "2026-01-01": {
+      "booking_flights": 24,
+      "booking_visas": 12,
+      "bookings": 12,
+      "customer_bookings": 12,
+      "customer_visas": 12,
+      "customers": 12,
+      "flights": 16,
+      "hotels": 12,
+      "tour_bookings": 12,
+      "tour_flights": 24,
+      "tour_hotels": 12,
+      "tours": 12,
+      "visas": 12
+    },
+    "2026-01-15": {
+      "booking_flights": 7,
+      "booking_visas": 4,
+      "bookings": 6,
+      "customer_bookings": 2,
+      "customer_visas": 4,
+      "customers": 3,
+      "flights": 6,
+      "hotels": 5,
+      "tour_bookings": 3,
+      "tour_flights": 8,
+      "tour_hotels": 8,
+      "tours": 6,
+      "visas": 8
+    },
+    "2026-02-15": {
+      "booking_flights": 15,
+      "booking_visas": 7,
+      "bookings": 9,
+      "customer_bookings": 4,
+      "customer_visas": 2,
+      "customers": 3,
+      "flights": 4,
+      "hotels": 3,
+      "tour_bookings": 4,
+      "tour_flights": 8,
+      "tour_hotels": 7,
+      "tours": 5,
+      "visas": 6
+    }
+  },
+  "seed": 20261212
+}

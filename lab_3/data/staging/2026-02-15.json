@@ -1,0 +1,567 @@
+{
+  "load_date": "2026-02-15",
+  "tables": {
+    "booking_flights": [
+      {
+        "booking_bk": "B005",
+        "flight_bk": "F009",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "seat": "36A"
+      },
+      {
+        "booking_bk": "B008",
+        "flight_bk": null,
+        "flight_slot": "outbound",
+        "operation": "delete",
+        "seat": null
+      },
+      {
+        "booking_bk": "B008",
+        "flight_bk": null,
+        "flight_slot": "return",
+        "operation": "delete",
+        "seat": null
+      },
+      {
+        "booking_bk": "B010",
+        "flight_bk": null,
+        "flight_slot": "outbound",
+        "operation": "delete",
+        "seat": null
+      },
+      {
+        "booking_bk": "B010",
+        "flight_bk": null,
+        "flight_slot": "return",
+        "operation": "delete",
+        "seat": null
+      },
+      {
+        "booking_bk": "B012",
+        "flight_bk": "F019",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "seat": null
+      },
+      {
+        "booking_bk": "B012",
+        "flight_bk": "F020",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "seat": null
+      },
+      {
+        "booking_bk": "B015",
+        "flight_bk": "F019",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "seat": "25A"
+      },
+      {
+        "booking_bk": "B015",
+        "flight_bk": "F020",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "seat": "25B"
+      },
+      {
+        "booking_bk": "B016",
+        "flight_bk": "F019",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "seat": "26A"
+      },
+      {
+        "booking_bk": "B016",
+        "flight_bk": "F020",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "seat": "26B"
+      },
+      {
+        "booking_bk": "B017",
+        "flight_bk": "F019",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "seat": "27A"
+      },
+      {
+        "booking_bk": "B017",
+        "flight_bk": "F020",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "seat": "27B"
+      },
+      {
+        "booking_bk": "B018",
+        "flight_bk": "F019",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "seat": "28A"
+      },
+      {
+        "booking_bk": "B018",
+        "flight_bk": "F020",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "seat": "28B"
+      }
+    ],
+    "booking_visas": [
+      {
+        "booking_bk": "B008",
+        "operation": "delete",
+        "requires_processing": null,
+        "visa_bk": null,
+        "visa_slot": "entry"
+      },
+      {
+        "booking_bk": "B010",
+        "operation": "delete",
+        "requires_processing": null,
+        "visa_bk": null,
+        "visa_slot": "entry"
+      },
+      {
+        "booking_bk": "B012",
+        "operation": "upsert",
+        "requires_processing": false,
+        "visa_bk": "V018",
+        "visa_slot": "entry"
+      },
+      {
+        "booking_bk": "B015",
+        "operation": "upsert",
+        "requires_processing": true,
+        "visa_bk": "V015",
+        "visa_slot": "entry"
+      },
+      {
+        "booking_bk": "B016",
+        "operation": "upsert",
+        "requires_processing": true,
+        "visa_bk": "V016",
+        "visa_slot": "entry"
+      },
+      {
+        "booking_bk": "B017",
+        "operation": "upsert",
+        "requires_processing": false,
+        "visa_bk": "V001",
+        "visa_slot": "entry"
+      },
+      {
+        "booking_bk": "B018",
+        "operation": "upsert",
+        "requires_processing": false,
+        "visa_bk": "V002",
+        "visa_slot": "entry"
+      }
+    ],
+    "bookings": [
+      {
+        "booking_bk": "B001",
+        "commission": "4000.00",
+        "creation_date": "2026-01-01",
+        "status_code": "Completed",
+        "total": "80000.00"
+      },
+      {
+        "booking_bk": "B002",
+        "commission": "2700.00",
+        "creation_date": "2026-01-01",
+        "status_code": "Completed",
+        "total": "77900.00"
+      },
+      {
+        "booking_bk": "B008",
+        "commission": "0.00",
+        "creation_date": "2026-01-01",
+        "status_code": "Cancelled",
+        "total": "0.00"
+      },
+      {
+        "booking_bk": "B009",
+        "commission": "3400.00",
+        "creation_date": "2026-01-01",
+        "status_code": "Completed",
+        "total": "82050.00"
+      },
+      {
+        "booking_bk": "B010",
+        "commission": "0.00",
+        "creation_date": "2026-01-01",
+        "status_code": "Cancelled",
+        "total": "0.00"
+      },
+      {
+        "booking_bk": "B015",
+        "commission": "4000.00",
+        "creation_date": "2026-02-15",
+        "status_code": "Confirmed",
+        "total": "111750.00"
+      },
+      {
+        "booking_bk": "B016",
+        "commission": "4100.00",
+        "creation_date": "2026-02-15",
+        "status_code": "Confirmed",
+        "total": "113700.00"
+      },
+      {
+        "booking_bk": "B017",
+        "commission": "4200.00",
+        "creation_date": "2026-02-15",
+        "status_code": "Confirmed",
+        "total": "108450.00"
+      },
+      {
+        "booking_bk": "B018",
+        "commission": "4300.00",
+        "creation_date": "2026-02-15",
+        "status_code": "Confirmed",
+        "total": "110300.00"
+      }
+    ],
+    "customer_bookings": [
+      {
+        "booking_bk": "B015",
+        "customer_bk": "C015",
+        "operation": "upsert"
+      },
+      {
+        "booking_bk": "B016",
+        "customer_bk": "C016",
+        "operation": "upsert"
+      },
+      {
+        "booking_bk": "B017",
+        "customer_bk": "C001",
+        "operation": "upsert"
+      },
+      {
+        "booking_bk": "B018",
+        "customer_bk": "C002",
+        "operation": "upsert"
+      }
+    ],
+    "customer_visas": [
+      {
+        "customer_bk": "C015",
+        "operation": "upsert",
+        "visa_bk": "V015"
+      },
+      {
+        "customer_bk": "C016",
+        "operation": "upsert",
+        "visa_bk": "V016"
+      }
+    ],
+    "customers": [
+      {
+        "customer_bk": "C005",
+        "full_name": "Иванова Анна Семёновна",
+        "passport": "7515 900005"
+      },
+      {
+        "customer_bk": "C015",
+        "full_name": "Софрон Ефремович Фомин",
+        "passport": "7015 100015"
+      },
+      {
+        "customer_bk": "C016",
+        "full_name": "Егорова Зинаида Семеновна",
+        "passport": "7016 100016"
+      }
+    ],
+    "flights": [
+      {
+        "airline_code": "TK",
+        "flight_bk": "F003",
+        "flight_date": "2026-02-22",
+        "number": "TK1003"
+      },
+      {
+        "airline_code": "TK",
+        "flight_bk": "F004",
+        "flight_date": "2026-03-01",
+        "number": "TK1004"
+      },
+      {
+        "airline_code": "TK",
+        "flight_bk": "F019",
+        "flight_date": "2026-12-10",
+        "number": "TK1019"
+      },
+      {
+        "airline_code": "TK",
+        "flight_bk": "F020",
+        "flight_date": "2026-12-17",
+        "number": "TK1020"
+      }
+    ],
+    "hotels": [
+      {
+        "address": "бул. Станиславского, д. 612",
+        "hotel_bk": "H001",
+        "name": "Отель «Морской берег — курорт»",
+        "price": "8000.00",
+        "stars": 4
+      },
+      {
+        "address": "ул. Строителей, д. 152",
+        "hotel_bk": "H015",
+        "name": "Отель «Заведение» 15",
+        "price": "8250.00",
+        "stars": 3
+      },
+      {
+        "address": "пр. Спартака, д. 19 стр. 3",
+        "hotel_bk": "H016",
+        "name": "Отель «Возможно» 16",
+        "price": "8500.00",
+        "stars": 4
+      }
+    ],
+    "tour_bookings": [
+      {
+        "booking_bk": "B015",
+        "operation": "upsert",
+        "tour_bk": "T015"
+      },
+      {
+        "booking_bk": "B016",
+        "operation": "upsert",
+        "tour_bk": "T016"
+      },
+      {
+        "booking_bk": "B017",
+        "operation": "upsert",
+        "tour_bk": "T015"
+      },
+      {
+        "booking_bk": "B018",
+        "operation": "upsert",
+        "tour_bk": "T016"
+      }
+    ],
+    "tour_flights": [
+      {
+        "class_code": "First",
+        "flight_bk": "F009",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "price": "26000.00",
+        "tour_bk": "T005"
+      },
+      {
+        "class_code": "Economy",
+        "flight_bk": "F010",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "price": "23000.00",
+        "tour_bk": "T005"
+      },
+      {
+        "class_code": "Economy",
+        "flight_bk": "F019",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "price": "18000.00",
+        "tour_bk": "T012"
+      },
+      {
+        "class_code": "Economy",
+        "flight_bk": "F020",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "price": "16500.00",
+        "tour_bk": "T012"
+      },
+      {
+        "class_code": "Economy",
+        "flight_bk": "F019",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "price": "24000.00",
+        "tour_bk": "T015"
+      },
+      {
+        "class_code": "Economy",
+        "flight_bk": "F020",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "price": "22500.00",
+        "tour_bk": "T015"
+      },
+      {
+        "class_code": "Economy",
+        "flight_bk": "F019",
+        "flight_slot": "outbound",
+        "operation": "upsert",
+        "price": "24000.00",
+        "tour_bk": "T016"
+      },
+      {
+        "class_code": "Economy",
+        "flight_bk": "F020",
+        "flight_slot": "return",
+        "operation": "upsert",
+        "price": "22500.00",
+        "tour_bk": "T016"
+      }
+    ],
+    "tour_hotels": [
+      {
+        "checkin": "2026-02-22",
+        "checkout": "2026-03-01",
+        "hotel_bk": "H002",
+        "hotel_slot": "main",
+        "operation": "upsert",
+        "tour_bk": "T002"
+      },
+      {
+        "checkin": null,
+        "checkout": null,
+        "hotel_bk": null,
+        "hotel_slot": "extension",
+        "operation": "delete",
+        "tour_bk": "T006"
+      },
+      {
+        "checkin": "2026-08-28",
+        "checkout": "2026-09-04",
+        "hotel_bk": "H006",
+        "hotel_slot": "main",
+        "operation": "upsert",
+        "tour_bk": "T006"
+      },
+      {
+        "checkin": "2026-02-22",
+        "checkout": "2026-03-01",
+        "hotel_bk": "H010",
+        "hotel_slot": "main",
+        "operation": "upsert",
+        "tour_bk": "T010"
+      },
+      {
+        "checkin": "2026-12-10",
+        "checkout": "2026-12-17",
+        "hotel_bk": "H016",
+        "hotel_slot": "main",
+        "operation": "upsert",
+        "tour_bk": "T012"
+      },
+      {
+        "checkin": "2026-12-10",
+        "checkout": "2026-12-17",
+        "hotel_bk": "H015",
+        "hotel_slot": "main",
+        "operation": "upsert",
+        "tour_bk": "T015"
+      },
+      {
+        "checkin": "2026-12-10",
+        "checkout": "2026-12-17",
+        "hotel_bk": "H016",
+        "hotel_slot": "main",
+        "operation": "upsert",
+        "tour_bk": "T016"
+      }
+    ],
+    "tours": [
+      {
+        "destination_code": "EG",
+        "end_date": "2026-03-01",
+        "name": "Путешествие EG № 2",
+        "start_date": "2026-02-22",
+        "tour_bk": "T002"
+      },
+      {
+        "destination_code": "EG",
+        "end_date": "2026-03-01",
+        "name": "Путешествие EG № 10",
+        "start_date": "2026-02-22",
+        "tour_bk": "T010"
+      },
+      {
+        "destination_code": "TR",
+        "end_date": "2026-12-17",
+        "name": "Зимний отдых в Турции",
+        "start_date": "2026-12-10",
+        "tour_bk": "T012"
+      },
+      {
+        "destination_code": "TR",
+        "end_date": "2026-12-17",
+        "name": "Путешествие TR № 15",
+        "start_date": "2026-12-10",
+        "tour_bk": "T015"
+      },
+      {
+        "destination_code": "TR",
+        "end_date": "2026-12-17",
+        "name": "Путешествие TR № 16",
+        "start_date": "2026-12-10",
+        "tour_bk": "T016"
+      }
+    ],
+    "visas": [
+      {
+        "country_code": "TR",
+        "expiry_date": "2026-12-31",
+        "issue_date": "2025-12-01",
+        "price": "3000.00",
+        "status_code": "Active",
+        "type_code": "Tourist",
+        "visa_bk": "V001"
+      },
+      {
+        "country_code": "AE",
+        "expiry_date": "2026-12-31",
+        "issue_date": "2025-12-01",
+        "price": "2400.00",
+        "status_code": "Active",
+        "type_code": "Tourist",
+        "visa_bk": "V004"
+      },
+      {
+        "country_code": "EG",
+        "expiry_date": "2026-12-31",
+        "issue_date": "2025-12-01",
+        "price": "4500.00",
+        "status_code": "Active",
+        "type_code": "Business",
+        "visa_bk": "V010"
+      },
+      {
+        "country_code": "TR",
+        "expiry_date": "2026-12-31",
+        "issue_date": "2025-12-01",
+        "price": "3500.00",
+        "status_code": "Active",
+        "type_code": "Tourist",
+        "visa_bk": "V015"
+      },
+      {
+        "country_code": "TR",
+        "expiry_date": "2026-12-31",
+        "issue_date": "2025-12-01",
+        "price": "3600.00",
+        "status_code": "Active",
+        "type_code": "Tourist",
+        "visa_bk": "V016"
+      },
+      {
+        "country_code": "TR",
+        "expiry_date": "2026-12-31",
+        "issue_date": "2025-11-01",
+        "price": "3800.00",
+        "status_code": "Active",
+        "type_code": "Tourist",
+        "visa_bk": "V018"
+      }
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "agreed_amendments": {
+    "B004": [
+      "78300.00",
+      "99650.00",
+      "99650.00"
+    ],
+    "B006": [
+      "86200.00",
+      "96600.00",
+      "96600.00"
+    ],
+    "B010": [
+      "86000.00",
+      "87400.00",
+      "0.00"
+    ],
+    "B011": [
+      "89950.00",
+      "86850.00",
+      "86850.00"
+    ]
+  },
+  "anchor_counts": {
+    "bookings": 18,
+    "customers": 16,
+    "flights": 20,
+    "hotels": 16,
+    "tours": 16,
+    "visas": 18
+  },
+  "cancelled_bookings": [
+    "B008",
+    "B010"
+  ],
+  "completed_bookings": [
+    "B001",
+    "B002",
+    "B009"
+  ],
+  "field_version_counts": {
+    "booking_flights.flight_bk": 2,
+    "booking_flights.seat": 3,
+    "booking_visas.requires_processing": 2,
+    "booking_visas.visa_bk": 2,
+    "bookings.commission": 3,
+    "bookings.creation_date": 1,
+    "bookings.status_code": 3,
+    "bookings.total": 3,
+    "customer_bookings.customer_bk": 1,
+    "customer_visas.customer_bk": 1,
+    "customers.full_name": 3,
+    "customers.passport": 2,
+    "flights.airline_code": 2,
+    "flights.flight_date": 3,
+    "flights.number": 2,
+    "hotels.address": 2,
+    "hotels.name": 3,
+    "hotels.price": 3,
+    "hotels.stars": 2,
+    "tour_bookings.tour_bk": 2,
+    "tour_flights.class_code": 3,
+    "tour_flights.flight_bk": 2,
+    "tour_flights.price": 3,
+    "tour_hotels.checkin": 3,
+    "tour_hotels.checkout": 3,
+    "tour_hotels.hotel_bk": 2,
+    "tours.destination_code": 2,
+    "tours.end_date": 3,
+    "tours.name": 2,
+    "tours.start_date": 3,
+    "visas.country_code": 2,
+    "visas.expiry_date": 3,
+    "visas.issue_date": 2,
+    "visas.price": 3,
+    "visas.status_code": 3,
+    "visas.type_code": 2
+  },
+  "frozen_booking": {
+    "booking_bk": "B001",
+    "totals": [
+      "80000.00",
+      "80000.00",
+      "80000.00"
+    ]
+  },
+  "hotel_h001_monthly_nights": {
+    "2026-01": 8,
+    "2026-02": 6
+  },
+  "hotel_price_history": {
+    "hotel_bk": "H001",
+    "versions": [
+      {
+        "price": "5000.00",
+        "valid_from": "2026-01-01",
+        "valid_to": "2026-01-14"
+      },
+      {
+        "price": "6500.00",
+        "valid_from": "2026-01-15",
+        "valid_to": "2026-02-14"
+      },
+      {
+        "price": "8000.00",
+        "valid_from": "2026-02-15",
+        "valid_to": null
+      }
+    ]
+  },
+  "individual_tour": {
+    "booking_bk": "B004",
+    "new_tour": "T013",
+    "old_tour": "T004"
+  },
+  "unchanged_fields": [
+    "bookings.creation_date",
+    "customer_bookings.customer_bk",
+    "customer_visas.customer_bk"
+  ],
+  "visa_problems_by_load_date": {
+    "2026-01-01": [
+      "B001",
+      "B003"
+    ],
+    "2026-01-15": [
+      "B003",
+      "B004"
+    ],
+    "2026-02-15": [
+      "B003"
+    ]
+  }
+}

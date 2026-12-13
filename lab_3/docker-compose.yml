@@ -1,0 +1,187 @@
+# Собственное имя проекта изолирует сеть, контейнеры и тома лабораторной.
+name: ${COMPOSE_PROJECT_NAME:-abd-anchor-lab3}
+
+x-airflow: &airflow
+  build:
+    context: .
+  image: abd-anchor-lab3-airflow:2.11.0
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__PARALLELISM: "4"
+    AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: Europe/Moscow
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:?Заполните AIRFLOW_FERNET_KEY в .env}
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:?}:${AIRFLOW_DB_PASSWORD:?}@airflow-db:5432/${AIRFLOW_DB_NAME:?}
+    AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY:?}
+    AIRFLOW__WEBSERVER__WORKERS: "1"
+    AIRFLOW__WEBSERVER__DEFAULT_UI_TIMEZONE: Europe/Moscow
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    AIRFLOW_DB_HOST: airflow-db
+    AIRFLOW_DB_PORT: "5432"
+    AIRFLOW_DB_USER: ${AIRFLOW_DB_USER:?}
+    AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:?}
+    AIRFLOW_DB_NAME: ${AIRFLOW_DB_NAME:?}
+    AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME:?}
+    AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:?}
+    AIRFLOW_ADMIN_EMAIL: ${AIRFLOW_ADMIN_EMAIL:?}
+    DWH_HOST: dwh
+    DWH_PORT: "5432"
+    DWH_DB: ${DWH_DB:?}
+    DWH_USER: ${DWH_USER:?}
+    DWH_PASSWORD: ${DWH_PASSWORD:?}
+    DWH_CONN_ID: anchor_dwh
+    PYTHONPATH: /opt/airflow
+  volumes:
+    - ./dags:/opt/airflow/dags:ro
+    - ./etl:/opt/airflow/etl:ro
+    - ./generator:/opt/airflow/generator:ro
+    - ./data:/opt/airflow/data:ro
+    - ./database:/opt/airflow/database:ro
+    - ./analytics:/opt/airflow/analytics:ro
+    - ./scripts:/opt/airflow/scripts:ro
+    - ./tests:/opt/airflow/tests:ro
+    - airflow-logs:/opt/airflow/logs
+  depends_on:
+    airflow-db:
+      condition: service_healthy
+    dwh:
+      condition: service_healthy
+
+services:
+  # Командный интерфейс для ручной загрузки; ежедневный DAG использует те же модули ETL.
+  loader:
+    profiles: [tools]
+    build:
+      context: .
+    image: abd-anchor-lab3-airflow:2.11.0
+    entrypoint: [python, -m, etl.main]
+    command: [--all]
+    environment:
+      PYTHONPATH: /opt/airflow
+      DWH_HOST: dwh
+      DWH_PORT: "5432"
+      DWH_DB: ${DWH_DB:?}
+      DWH_USER: ${DWH_USER:?}
+      DWH_PASSWORD: ${DWH_PASSWORD:?}
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+      - ./etl:/opt/airflow/etl:ro
+      - ./generator:/opt/airflow/generator:ro
+      - ./data:/opt/airflow/data:ro
+      - ./database:/opt/airflow/database:ro
+      - ./analytics:/opt/airflow/analytics:ro
+      - ./tests:/opt/airflow/tests:ro
+    depends_on:
+      dwh:
+        condition: service_healthy
+
+  # Генератор запускается вручную и публикует только источник, не целевую модель.
+  generator:
+    profiles: [tools]
+    build:
+      context: .
+    image: abd-anchor-lab3-airflow:2.11.0
+    entrypoint: [python, -m, generator.main]
+    command: [--load]
+    environment:
+      PYTHONPATH: /opt/airflow
+      DWH_HOST: dwh
+      DWH_PORT: "5432"
+      DWH_DB: ${DWH_DB:?}
+      DWH_USER: ${DWH_USER:?}
+      DWH_PASSWORD: ${DWH_PASSWORD:?}
+    volumes:
+      - ./generator:/opt/airflow/generator:ro
+      - ./data:/opt/airflow/data
+      - ./database:/opt/airflow/database:ro
+      - ./tests:/opt/airflow/tests:ro
+    depends_on:
+      dwh:
+        condition: service_healthy
+
+  # Данные хранилища и служебные данные Airflow находятся в разных базах и томах.
+  dwh:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DWH_USER:?}
+      POSTGRES_PASSWORD: ${DWH_PASSWORD:?}
+      POSTGRES_DB: ${DWH_DB:?}
+      TZ: Europe/Moscow
+    ports:
+      - "127.0.0.1:${DWH_PORT:-55435}:5432"
+    volumes:
+      - dwh-data:/var/lib/postgresql/data
+      - ./database:/opt/lab3/database:ro
+      - ./docker/postgres/10_initialize.sql:/docker-entrypoint-initdb.d/10_initialize.sql:ro
+    healthcheck:
+      # Проверка TCP не считает временный сервер первоначальной инициализации готовым.
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+
+  airflow-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${AIRFLOW_DB_USER:?}
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:?}
+      POSTGRES_DB: ${AIRFLOW_DB_NAME:?}
+    volumes:
+      - airflow-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    restart: unless-stopped
+
+  # Инициализация завершается до запуска веб-интерфейса и планировщика.
+  setup:
+    <<: *airflow
+    entrypoint: /bin/bash
+    command:
+      - -ec
+      - |
+        airflow db migrate
+        python /opt/airflow/scripts/setup.py
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow
+    command: webserver
+    ports:
+      - "127.0.0.1:${AIRFLOW_WEBSERVER_PORT:-18083}:8080"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://localhost:8080/health]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://localhost:8974/health]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  dwh-data:
+  airflow-db-data:
+  airflow-logs:

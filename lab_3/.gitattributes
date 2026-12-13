@@ -1,0 +1,2 @@
+# Стабильные переводы строк сохраняют SHA-256 JSON-пакетов при клонировании на Windows.
+data/staging/*.json text eol=lf

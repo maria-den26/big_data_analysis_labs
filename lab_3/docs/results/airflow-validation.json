@@ -1,0 +1,62 @@
+{
+  "verified_on": "2026-12-12",
+  "dag_id": "anchor_model_daily_load",
+  "is_paused": false,
+  "next_run_moscow": "2026-12-13T02:00:00+03:00",
+  "runs": [
+    {
+      "run_id": "validation_no_data__5470931c85044562bfb82f31dc240810",
+      "run_type": "manual",
+      "state": "success"
+    },
+    {
+      "run_id": "validation_replay__068255e6e4f34074aec547273fdb026f",
+      "run_type": "manual",
+      "state": "success"
+    },
+    {
+      "run_id": "scheduled__2026-12-10T23:00:00+00:00",
+      "run_type": "scheduled",
+      "state": "success"
+    }
+  ],
+  "tests": {
+    "dag_and_parameters": 11,
+    "task_and_refresh_integration": 7,
+    "etl_regression": 25
+  },
+  "live_manual_runs": [
+    {
+      "run_id": "validation_replay__068255e6e4f34074aec547273fdb026f",
+      "load_date": "2026-01-01",
+      "dag_state": "success",
+      "etl_status": "skipped",
+      "analytics_status": "not_configured",
+      "etl_run_id": 7,
+      "tasks": {
+        "select_package": "success",
+        "has_package": "success",
+        "load_model.apply_batch": "success",
+        "refresh_analytics": "success",
+        "finish": "success"
+      }
+    },
+    {
+      "run_id": "validation_no_data__5470931c85044562bfb82f31dc240810",
+      "load_date": "2026-01-02",
+      "dag_state": "success",
+      "etl_status": "no_data",
+      "etl_run_id": null,
+      "tasks": {
+        "select_package": "success",
+        "has_package": "success",
+        "load_model.apply_batch": "skipped",
+        "refresh_analytics": "skipped",
+        "finish": "success"
+      }
+    }
+  ],
+  "business_history_preserved": true,
+  "change_events": 973,
+  "model_and_changes_sha256": "edb71e9965a1b9c29eedde59e7b46e0517715011558a5f9cfb40e4db0684c057"
+}
