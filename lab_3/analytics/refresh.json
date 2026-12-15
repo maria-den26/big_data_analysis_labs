@@ -1,3 +1,8 @@
 {
-  "materialized_views": []
+  "materialized_views": [
+    "analytics.mv_daily_booking_stats",
+    "analytics.mv_monthly_hotel_stats",
+    "analytics.mv_seasonal_tour_stats",
+    "analytics.mv_monthly_flight_prices"
+  ]
 }
