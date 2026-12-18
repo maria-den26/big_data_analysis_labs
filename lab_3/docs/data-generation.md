@@ -34,7 +34,7 @@
 | `2026-01-15.json` | Первый инкремент |
 | `2026-02-15.json` | Второй инкремент |
 | [knots.json](../data/staging/knots.json) | Шесть статических справочников: коды и названия |
-| [expected.json](../data/staging/expected.json) | Эталоны для будущего ETL и аналитики |
+| [expected.json](../data/staging/expected.json) | Эталонные состояния для проверки ETL и аналитики |
 | [manifest.json](../data/staging/manifest.json) | Seed, версия Faker, локаль, даты, числа строк и SHA-256 файлов |
 
 Пакет имеет верхнеуровневые поля `load_date` и `tables`; в `tables` перечислены все 13 таблиц источника. Каждая строка содержит полное состояние изменившейся сущности или отношения. При публикации общая дата пакета записывается в поле `load_date` каждой строки PostgreSQL.
@@ -51,7 +51,7 @@
 - `customer_bookings.customer_bk` — владелец договора;
 - `customer_visas.customer_bk` — владелец персональной визы.
 
-Копии неизменившихся строк не включаются в инкременты. Интервалы `valid_from` / `valid_to` появятся при загрузке целевой модели; в JSON сейчас представлены изменения источника и эталоны ожидаемой истории.
+В инкременты попадают только изменения. При загрузке в хранилище ETL формирует интервалы `valid_from` и `valid_to`.
 
 ## Контрольные сценарии
 
@@ -116,7 +116,7 @@ docker compose run --rm generator --load --date 2026-01-15
 docker compose run --rm --entrypoint python generator -m unittest discover -s /opt/airflow/tests/generator -p test_dataset.py -v
 ```
 
-Для проверки реальных транзакций выделяется отдельная пустая база с суффиксом `_generator_test`. При стандартном пользователе `anchor`:
+Для проверки транзакций нужна пустая база с суффиксом `_generator_test`. Команды ниже рассчитаны на пользователя `anchor`.
 
 ```powershell
 docker compose exec -T dwh createdb -U anchor lab3_generator_test
@@ -124,8 +124,8 @@ docker compose run --rm -e DWH_DB=lab3_generator_test --entrypoint python genera
 docker compose exec -T dwh dropdb -U anchor lab3_generator_test
 ```
 
-Тесты создают DDL и очищают staging только в этой отдельной базе. На рабочем имени `anchor_dwh` интеграционные проверки пропускаются. Фактические результаты зафиксированы в [отчёте генератора](results/generator-validation.md).
+Тесты создают таблицы и очищают staging только в тестовой базе. При подключении к `anchor_dwh` интеграционные проверки пропускаются. См. [результаты проверки генератора](results/generator-validation.md).
 
-## Граница этапа
+## Проверка истории
 
-Рабочий staging содержит три готовых пакета. Их историческая загрузка реализована следующим этапом: [инструкция ETL](etl.md), [результаты](results/etl-validation.md). Напарник уже может выполнять исторические SQL-запросы по заполненным целевым таблицам; эталоны использованы для проверки состояний на все три даты.
+Для каждой из трёх дат состояние хранилища после [загрузки ETL](etl.md) сверяется с эталоном из `expected.json`. Результаты приведены в [отчёте ETL](results/etl-validation.md).
